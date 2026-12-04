@@ -15,18 +15,21 @@
 - **Agent workflows** — the agent creates or forks a module, smoke-tests it on five real rows, replays a single node on cached upstream data and diffs the output, and reads a failed node's traceback together with the input rows that triggered it.
 - **Local only** — your code, experiment files, cached data and logs stay on your machine.
 
-## Install in Claude Code
+## Install
 
-1. Download `wiredag-claude-<version>.zip` from [Releases](https://github.com/zhiyuanvision-lang/WireDag/releases) and unzip it, for example to `~/wiredag-claude`.
-2. Start Claude Code with the plugin loaded:
+Requires **Node.js 22.13 or newer**. Python modules need `python3` (or `uv`); native modules need the matching compiler.
 
-   ```bash
-   claude --plugin-dir ~/wiredag-claude
-   ```
+| Where | How |
+| --- | --- |
+| **Claude Code** | In your project: `npx -y wiredag-mcp@latest install --claude`, then restart Claude Code. Or download `wiredag-claude-<version>.zip` from [Releases](https://github.com/zhiyuanvision-lang/WireDag/releases), unzip it and run `claude --plugin-dir <folder>`. |
+| **Cursor** | In your project: `npx -y wiredag-mcp@latest install --cursor`, then reload Cursor. |
+| **VS Code / Cursor editor canvas** | Install **WireDag** from the VS Code Marketplace or Open VSX (`wiredag.wiredag-vscode`); open any `*.wiredag.yaml` to see the canvas. |
+| **DeepSeek Harness** | Install the plugin `dsh-wiredag`; the WireDag button opens the canvas in the right sidebar. |
+| **Antigravity** | Download `wiredag-antigravity-<version>.zip` from Releases, unzip it and run `node install.mjs`. |
+| **Any MCP client** | Command `npx -y wiredag-mcp@latest mcp` (stdio). Also listed in the official MCP Registry as `io.github.zhiyuanvision-lang/wiredag`. |
+| **Browser** | `npx -y wiredag-mcp@latest serve` opens the canvas for the current folder. |
 
-3. Ask Claude to "open the WireDag canvas" or "build a WireDag experiment for …".
-
-Requires **Node.js 22.13 or newer**. Python modules need `python3` (or `uv`); native modules need the matching compiler. The plugin starts its MCP server with `node bin/wiredag.cjs mcp` from the unzipped folder; nothing is installed from npm.
+Then ask your agent to "open the WireDag canvas" or "build a WireDag experiment for …".
 
 ## Pricing
 
@@ -43,6 +46,14 @@ Requires **Node.js 22.13 or newer**. Python modules need `python3` (or `uv`); na
 - **Agent 工作流**：新建或 Fork 模块、用 5 行真实数据冒烟测试、挂载上游缓存单步回放并对比输出差异、读取失败节点的报错和触发它的输入行。
 - **纯本机**：源码、试验文件、缓存数据和日志都留在你的电脑上。
 
-**在 Claude Code 中安装**：从 [Releases](https://github.com/zhiyuanvision-lang/WireDag/releases) 下载 `wiredag-claude-<版本>.zip` 并解压（例如到 `~/wiredag-claude`），然后用 `claude --plugin-dir ~/wiredag-claude` 启动 Claude Code。需要 Node.js 22.13 或更新版本。
+**安装**（需要 Node.js 22.13 或更新版本）：
+
+- Claude Code：在项目里运行 `npx -y wiredag-mcp@latest install --claude`，重启 Claude Code；或从 Releases 下载 `wiredag-claude-<版本>.zip`，解压后 `claude --plugin-dir <目录>`。
+- Cursor：在项目里运行 `npx -y wiredag-mcp@latest install --cursor`，重新加载 Cursor。
+- VS Code / Cursor 编辑器画布：在 VS Code 插件市场或 Open VSX 安装 **WireDag**（`wiredag.wiredag-vscode`），打开任意 `*.wiredag.yaml` 即显示画布。
+- DeepSeek Harness：安装插件 `dsh-wiredag`，右侧栏的 WireDag 按钮打开画布。
+- Antigravity：从 Releases 下载 `wiredag-antigravity-<版本>.zip`，解压后运行 `node install.mjs`。
+- 其他 MCP 客户端：命令 `npx -y wiredag-mcp@latest mcp`（stdio）；官方 MCP Registry 名称 `io.github.zhiyuanvision-lang/wiredag`。
+- 浏览器：`npx -y wiredag-mcp@latest serve` 为当前目录打开画布。
 
 **价格**：免费试用 7 天，无需登录；之后购买 **WireDag Pro**，一次买断 ¥59.9（微信支付）/ $29.9（银行卡），同一账号多设备通用。在 WireDag 画布里登录或购买，也可以在[官网](https://zhiyuanv.com/billing/purchase/wiredag-pro)购买。

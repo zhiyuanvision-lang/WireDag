@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1
+
+WireDag on every platform.
+
+- npm package `wiredag-mcp`: `npx -y wiredag-mcp@latest mcp` for any MCP client, `install --claude` / `install --cursor` to set up a project, `serve` for the browser canvas. Listed in the official MCP Registry.
+- VS Code / Open VSX extension: the canvas opens as the editor for `*.wiredag.yaml`.
+- DeepSeek Harness plugin `dsh-wiredag` (canvas in the right sidebar) and an Antigravity plugin (canvas in the side panel).
+- Cursor plugin manifest.
+- Python and native modules now find the Arrow bridge when WireDag runs inside another app (editor, Harness, Antigravity) or through an npm symlink.
+
+0.1.1：全平台发布——npm 包 `wiredag-mcp`（任意 MCP 客户端、`install --claude/--cursor`、浏览器画布）并登记官方 MCP Registry；VS Code / Open VSX 扩展；DeepSeek Harness 插件 `dsh-wiredag`；Antigravity 插件；Cursor 插件清单。另外，WireDag 运行在其他应用里或经 npm 符号链接启动时，Python 和原生模块也能找到 Arrow 桥接。
+
 ## 0.1.0
 
 First release, for Claude Code.
