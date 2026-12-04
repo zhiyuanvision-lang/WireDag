@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wiredag": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/wiredag.cjs", "mcp"]
+    }
+  }
+}

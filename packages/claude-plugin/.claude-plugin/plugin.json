@@ -1,0 +1,36 @@
+{
+  "name": "wiredag",
+  "displayName": "Visual Workflow & Experiment DAG · WireDag",
+  "version": "0.1.0",
+  "description": "Wire polyglot modules into layered experiment DAGs with smart caching, visual status tracking, and AI agent bug & data-leakage auditing.",
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com",
+    "url": "https://zhiyuanv.com"
+  },
+  "homepage": "https://zhiyuanv.com/wiredag.html",
+  "documentationUrl": "https://zhiyuanv.com/wiredag.html#docs",
+  "privacyPolicyUrl": "https://zhiyuanv.com/software.html#wiredag-privacy",
+  "termsOfServiceUrl": "https://zhiyuanv.com/software.html#wiredag-privacy",
+  "supportUrl": "https://github.com/zhiyuanvision-lang/WireDag/issues",
+  "repository": "https://github.com/zhiyuanvision-lang/WireDag",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "dag",
+    "workflow",
+    "pipeline",
+    "experiment",
+    "dataflow",
+    "visual programming",
+    "ml pipeline",
+    "cache",
+    "agent",
+    "模块编排",
+    "工作流",
+    "实验平台",
+    "数据管道",
+    "wiredag"
+  ],
+  "skills": "./skills/"
+}
