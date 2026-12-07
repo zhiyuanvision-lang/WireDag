@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+Trustworthy incremental runs.
+
+- The focused node shows why it ran instead of hitting the cache (code, a parameter, an upstream input, the toolchain, a declared external file or environment variable).
+- A module whose output does not match the columns its `module.yaml` declares now fails with `CONTRACT_VIOLATION` instead of passing bad data downstream.
+- After a splitter runs, its real output is checked for entities or rows on both the training and the evaluation side.
+- Cache keys now cover the toolchain and declared external inputs; existing caches are recomputed once after upgrading.
+- Experiment lockfile `<name>.wiredag.lock` for shared modules, with `MODULE_LOCK_DRIFT` when a locked module changes.
+
 ## 0.1.1
 
 First release of the VS Code / Open VSX extension.

@@ -3,7 +3,7 @@
   "name": "io.github.zhiyuanvision-lang/wiredag",
   "title": "Visual Workflow & Experiment DAG · WireDag",
   "description": "Wire polyglot modules into layered experiment DAGs with incremental caching and leakage audits.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "websiteUrl": "https://zhiyuanv.com/wiredag.html",
   "icons": [
     {
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "wiredag-mcp",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },

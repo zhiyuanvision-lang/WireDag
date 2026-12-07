@@ -1,6 +1,6 @@
 {
   "name": "wiredag",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "logo": "./packages/claude-plugin/.claude-plugin/icon.png",
   "skills": "./skills",
   "mcpServers": "./mcp.json",
