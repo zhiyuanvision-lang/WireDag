@@ -3,9 +3,10 @@
   "mcpServers": {
     "wiredag": {
       "type": "stdio",
-      "command": "node",
+      "command": "npx",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/packages/claude-mod/bin/wiredag.cjs",
+        "-y",
+        "wiredag-mcp@latest",
         "mcp"
       ]
     }

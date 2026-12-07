@@ -1,9 +1,9 @@
-# WireDag
+# Visual Workflow & Experiment DAG · WireDag
 
-WireDag wires polyglot modules into layered experiment DAGs with content-addressable caching, Apache Arrow zero-copy dataflow, and 4-layer data-leakage & cross-language contract diagnostics.
+WireDag helps engineers, ML researchers, and AI coding agents design, audit, and incrementally run polyglot experiment DAGs (`*.wiredag.yaml`) across SQL, Python, C++, Rust, Go, TypeScript, and Shell — with Apache Arrow dataflow, content-addressed caching, and deterministic data-leakage & cross-language contract auditing.
 
-This directory is the pure declarative Skill package for the Claude Official Plugin Directory (manifest, icon, and `SKILL.md`).
+This directory is the pure declarative Skill package for the Claude Official Plugin Directory (manifest, icon, and `SKILL.md`). It contains no executable scripts, hooks, or network requests.
 
-## Full Local Setup (MCP Server & Interactive DAG Canvas)
+## Documentation & Full Local Integrations
 
-The local WireDag `stdio` MCP server and the interactive experiment DAG canvas are not part of this package. They ship in the full local plugin (`packages/claude-mod` in the WireDag repository) as `bin/wiredag.cjs`; load it with `claude --plugin-dir <path-to>/packages/claude-mod`. Its `.mcp.json` starts the server with `node ${CLAUDE_PLUGIN_ROOT}/bin/wiredag.cjs mcp` (Node.js 22.13 or newer). WireDag is not published on npm; there is no `npx` installer.
+For the interactive visual DAG canvas, IDE extensions, and full local runtime documentation, visit [zhiyuanv.com/wiredag.html](https://zhiyuanv.com/wiredag.html).

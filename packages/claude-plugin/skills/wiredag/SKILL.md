@@ -1,53 +1,46 @@
 ---
 name: wiredag
-description: Build, run, fork, and audit polyglot layered experiment DAGs with content-addressable caching, Apache Arrow zero-copy dataflow, and 4-layer data-leakage & cross-language contract diagnostics.
+description: Design, structure, and audit polyglot layered experiment DAGs (*.wiredag.yaml) with content-addressable incremental caching, Apache Arrow column contracts, and deterministic data-leakage & cross-language overflow checks.
 ---
 
-# WireDag Agent Skill
+# WireDag — Visual Workflow & Experiment DAG Methodology
 
-Use WireDag MCP tools whenever the user wants to design, inspect, debug, optimize, or modularize multi-step data / search / ML / polyglot experiment pipelines (`*.wiredag.yaml`).
+WireDag organizes multi-language data, search, and ML experiment pipelines (`*.wiredag.yaml`) into layered, cacheable DAGs with explicit column contracts and deterministic pipeline auditing.
 
-## Low-Token Progressive Inspection Rules
+Follow these five workflows whenever designing, debugging, or auditing a multi-step experiment pipeline:
 
-1. **Never dump 100+ module sources at once**: Always start with `wiredag_inspect_dag(depth=1)` to inspect top-level stage groups, colored execution states (`SUCCEEDED`, `CACHED`, `FAILED`, `STALE`), and runtime share. Drill into a specific group only when needed via `wiredag_inspect_dag(groupId="...")`.
-2. **Progressive module cards**: Use `wiredag_search` for L0 one-line discovery (`~50` tokens per hit), then call `wiredag_module_card(moduleId)` only on selected modules to inspect L1 assumptions, score polarity, column schema, and `sample_io`.
+## 1. Progressive Layered Inspection
 
-## Five Standard Workflows
+- Never dump dozens of module files into context at once.
+- Inspect the top-level stage groups first (inputs, runtime share, and node status: `SUCCEEDED`, `CACHED`, `FAILED`, `STALE`), then drill into only the relevant group or module contract (`module.yaml` preconditions, score polarity `higher_is_better` vs `lower_is_better`, and column schema).
 
-### 1. Create or Package a New Polyglot Module
-1. Call `wiredag_pack_init` to scaffold `./local_modules/<name>/` for the target driver (`python-uv`, `duckdb-sql`, `cpp-cmake`, `rust-cargo`, `go`, `bun`, `shell`). It refuses when that directory already exists; pick another name, and pass `overwrite: true` only when the user wants the existing module replaced.
-2. Implement the core logic reading `$WIREDAG_IO_MANIFEST` (`import wiredag_io as wio` in Python, SQL table `"<port>"` in `duckdb-sql`, or `$WIREDAG_ARROW_CLI` in native/shell) and document L1 preconditions, `polarity` (`higher_is_better` vs `lower_is_better`), `role`, and edge cases in `module.yaml` + `MODULE.md`.
-3. Call `wiredag_smoke_test` to verify execution on 5 real sample rows and persist `sample_io/sample.json`. It also compares the output with the columns `module.yaml` declares; when `ok` is false, fix every entry in `contractViolations` (in the code or in the contract) before wiring the module in.
-4. Declare what the cache cannot see. If the module reads a file or directory outside `$WIREDAG_IO_MANIFEST`, list it under `externalInputs.files` (workspace-relative or absolute; `{{param}}` takes a parameter value). If an environment variable changes its result, list the name under `externalInputs.env`. If the output is not a function of the inputs (clock, unseeded randomness, network), set `deterministic: false` so it runs every time.
+## 2. Package Polyglot Modules with Strict Contracts
 
-### 2. Fork & Optimize an Existing Module with 1-Second CAS A/B Diff
-1. Call `wiredag_fork(moduleId, localName)` to unpack the module into `./local_modules/<localName>/` with `forkedFrom` lineage. Like `wiredag_pack_init`, it refuses to replace an existing local module unless you pass `overwrite: true`.
-2. Edit the algorithm or rewrite a slow Python hotspot into C++/Rust/Go.
-3. Call `wiredag_replay_diff(nodeId)` to mount upstream CAS artifacts read-only in `< 1s` and verify row count, null delta, mean/median shift, and `maxAbsDiff` against the baseline output before resuming downstream execution.
+- Keep each step isolated under `./local_modules/<name>/` (supporting SQL, Python, C++, Rust, Go, TypeScript, and Shell) exchanging tables via Apache Arrow schemas.
+- Document every input/output port, column type, nullability, and score polarity in `module.yaml`.
+- Smoke-test every new or modified module on 5 real sample rows and fix all `contractViolations` before wiring it into the DAG.
+- Explicitly declare any out-of-band inputs (`externalInputs.files`, `externalInputs.env`) or mark `deterministic: false` if the step depends on clocks, network, or unseeded randomness so the content-addressed cache never produces stale hits.
 
-### 3. Diagnose Data Leakage, Polarity Inversion & Cross-Language Overflow
-1. Call `wiredag_diagnose` to run deterministic Layer 1–3 static analysis (`NUMERIC_OVERFLOW_RISK`, `PRE_SPLIT_GLOBAL_FIT_LEAKAGE`, `UNGROUPED_ENTITY_SPLIT`, `TEMPORAL_JOIN_FUTURE_LEAKAGE`, `POLARITY_CONFLICT`, `OPT_FILTER_PUSHDOWN`). After a run it also reports what was measured on real output: `RUNTIME_SPLIT_ENTITY_OVERLAP` and `RUNTIME_SPLIT_ROW_OVERLAP` mean a splitter put the same entity or row on both the training and the evaluation side, whatever its `group_by` says.
-2. Read the `leakage` checklist in the answer. `pass` and `fail` were decided by the tool. `not_checked` was not: `split_overlap_measured` needs one run of the splitter, while `test_set_reuse` (the evaluation set steering tuning or model choice) and `illegitimate_features` (a feature unavailable at prediction time, or a stand-in for the label) are yours to check. Zero errors does not cover them; say so to the user.
-3. Review any returned `agentReviewPairs` against each module's `wiredag_module_card` for natural-language assumption mismatches.
-4. Submit non-destructive refactoring proposals via `wiredag_propose_patch` so the user can review the dashed Ghost Diff on canvas and accept in one click.
+## 3. Fork & Optimize Hotspots with A/B Diff
 
-### 4. Heal Red `FAILED` Nodes Without Re-running Completed Upstream
-1. Call `wiredag_failure_context(nodeId)` to fetch the error traceback, source directory, and suspect/null/outlier row slices from upstream CAS inputs.
-2. Fix the bug, verify with `wiredag_replay_diff(nodeId)`, and call `wiredag_run` — upstream `CACHED` nodes skip in `0.0s` and Early Cutoff stops redundant downstream recomputation automatically.
-3. An error starting with `CONTRACT_VIOLATION` means the module ran but wrote something other than what its `module.yaml` declares (a missing column, a wrong type, a null in a `nullable: false` column). Nothing was cached and nothing downstream ran. Decide which side is wrong, the code or the contract, and change that one.
+- When rewriting a slow Python step in C++/Rust/Go or tuning an algorithm, fork the module into `./local_modules/` with `forkedFrom` lineage.
+- Replay the single node against cached upstream artifacts and verify row count, null delta, mean/median shift, and `maxAbsDiff` against the baseline before resuming downstream stages.
 
-### 5. Explain a Rerun, Force One, and Lock Shared Modules
-1. When a node ran although the user expected a cache hit, read its `why` in `wiredag_inspect_dag`: it names the part of the cache key that changed (`code`, `params: k`, `inputs: predictions`, `toolchain: python 3.11 … → python 3.12 …`, `external files: data/qrels.tsv`, `env: MODEL`) or says `first run`, `forced`, `declared nondeterministic`, `previous attempt did not succeed`, `cache evicted`. Report that instead of guessing.
-2. `wiredag_run({ force: true })` executes every node of the run without consulting the cache. Use it only when the user asks for a clean run; a stale cache hit means an undeclared `externalInputs` entry, which is the thing to fix.
-3. `wiredag_lock` keeps `<name>.wiredag.lock` next to the experiment: the exact content and contract of every shared (tap) module it uses. `mode: "check"` reports, `"pin"` locks modules not locked yet, `"upgrade"` also accepts modules whose content changed. Pin after the experiment first runs green and tell the user to commit the lockfile. Modules under `./local_modules` are never locked.
-4. `MODULE_LOCK_DRIFT` in `wiredag_diagnose` means a tap module is no longer what was locked. A warning is an implementation change or a compatible contract change; an error is a breaking contract change (a removed port or column, a changed type or polarity). Show the user what changed and run `wiredag_lock({ mode: "upgrade" })` only once they accept it.
+## 4. Audit Data Leakage, Polarity Inversion & Cross-Language Overflow
 
-## Local Canvas & MCP Setup
+Always check pipelines for these six high-impact defects:
+1. `NUMERIC_OVERFLOW_RISK`: `uint64 → int64` overflow across language boundaries.
+2. `PRE_SPLIT_GLOBAL_FIT_LEAKAGE`: scalers, encoders, or imputers fitted before the train/eval split.
+3. `UNGROUPED_ENTITY_SPLIT` / `RUNTIME_SPLIT_ENTITY_OVERLAP`: same user/item/session entity appearing in both train and eval splits.
+4. `TEMPORAL_JOIN_FUTURE_LEAKAGE`: joining future timestamps into historical feature rows.
+5. `POLARITY_CONFLICT`: feeding a distance score (`lower_is_better`) into a ranker expecting similarity (`higher_is_better`).
+6. Manual leakage items: check `test_set_reuse` and `illegitimate_features` explicitly; zero automated errors do not cover them.
 
-The local WireDag `stdio` MCP server (`wiredag_inspect_dag`, `wiredag_search`, `wiredag_module_card`, `wiredag_pack_init`, `wiredag_smoke_test`, `wiredag_fork`, `wiredag_replay_diff`, `wiredag_diagnose`, `wiredag_propose_patch`, `wiredag_failure_context`, `wiredag_run`, `wiredag_lock`, `wiredag_open`) and the interactive experiment DAG canvas ship inside the full local WireDag plugin as one bundled file, `bin/wiredag.cjs`. WireDag is not published on npm, so do not try `npx wiredag-mcp`.
+Propose non-destructive refactoring patches so the user can review and accept changes safely.
 
-- **Claude Code**: load the full local plugin (`claude --plugin-dir <path-to>/packages/claude-mod`). Its `.mcp.json` starts the server with `node ${CLAUDE_PLUGIN_ROOT}/bin/wiredag.cjs mcp`.
-- **Any other MCP client**: add a `stdio` server whose command is `node` with the arguments `<path-to>/bin/wiredag.cjs mcp`.
-- **Browser canvas**: `node <path-to>/bin/wiredag.cjs serve` prints and opens the canvas URL (it includes a session token).
+## 5. Incremental Recovery & Module Locking
 
-WireDag needs Node.js 22.13 or newer (it uses the built-in `node:sqlite`). Experiment files must be `*.wiredag.yaml` files inside the workspace.
+- When a downstream node fails, inspect the traceback alongside the exact upstream input rows that triggered it, fix the bug or contract, and resume incrementally without recomputing completed upstream nodes.
+- Pin shared module versions in `<name>.wiredag.lock` once the experiment runs green, and review any breaking contract drift before upgrading.
+
+Documentation & full interactive DAG canvas: https://zhiyuanv.com/wiredag.html

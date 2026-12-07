@@ -44,10 +44,10 @@ Use WireDag MCP tools whenever the user wants to design, inspect, debug, optimiz
 
 ## Local Canvas & MCP Setup
 
-The local WireDag `stdio` MCP server (`wiredag_inspect_dag`, `wiredag_search`, `wiredag_module_card`, `wiredag_pack_init`, `wiredag_smoke_test`, `wiredag_fork`, `wiredag_replay_diff`, `wiredag_diagnose`, `wiredag_propose_patch`, `wiredag_failure_context`, `wiredag_run`, `wiredag_lock`, `wiredag_open`) and the interactive experiment DAG canvas ship inside the full local WireDag plugin as one bundled file, `bin/wiredag.cjs`. WireDag is not published on npm, so do not try `npx wiredag-mcp`.
+The local WireDag `stdio` MCP server (`wiredag_inspect_dag`, `wiredag_search`, `wiredag_module_card`, `wiredag_pack_init`, `wiredag_smoke_test`, `wiredag_fork`, `wiredag_replay_diff`, `wiredag_diagnose`, `wiredag_propose_patch`, `wiredag_failure_context`, `wiredag_run`, `wiredag_lock`, `wiredag_open`) and the interactive experiment DAG canvas ship via `wiredag-mcp` on npm and inside `packages/claude-mod`.
 
-- **Claude Code**: load the full local plugin (`claude --plugin-dir <path-to>/packages/claude-mod`). Its `.mcp.json` starts the server with `node ${CLAUDE_PLUGIN_ROOT}/bin/wiredag.cjs mcp`.
-- **Any other MCP client**: add a `stdio` server whose command is `node` with the arguments `<path-to>/bin/wiredag.cjs mcp`.
-- **Browser canvas**: `node <path-to>/bin/wiredag.cjs serve` prints and opens the canvas URL (it includes a session token).
+- **Claude Code / Cursor**: run `npx -y wiredag-mcp@latest install --claude` (or `--cursor`) in your workspace, or load `packages/claude-mod` with `claude --plugin-dir`.
+- **Any other MCP client**: add a `stdio` server with command `npx` and arguments `["-y", "wiredag-mcp@latest", "mcp"]`.
+- **Browser canvas**: `npx -y wiredag-mcp@latest serve` prints and opens the local canvas URL (with a session token).
 
 WireDag needs Node.js 22.13 or newer (it uses the built-in `node:sqlite`). Experiment files must be `*.wiredag.yaml` files inside the workspace.

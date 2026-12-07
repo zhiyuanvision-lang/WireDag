@@ -26,6 +26,8 @@ Requires **Node.js 22.13 or newer**. Python modules need `python3` (or `uv`); na
 | **VS Code / Cursor editor canvas** | Install **WireDag** from the VS Code Marketplace or Open VSX (`wiredag.wiredag-vscode`); open any `*.wiredag.yaml` to see the canvas. |
 | **DeepSeek Harness** | Install the plugin `dsh-wiredag`; the WireDag button opens the canvas in the right sidebar. |
 | **Antigravity** | Download `wiredag-antigravity-<version>.zip` from Releases, unzip it and run `node install.mjs`. |
+| **ChatGPT Web / Desktop** | Download `wiredag-chatgpt-plugin.zip` from [Releases](https://github.com/zhiyuanvision-lang/WireDag/releases), open `chatgpt.com/plugins`, and click **Add → Upload plugin zip**. |
+| **Codex CLI & Enterprise** | Run `codex plugin marketplace add zhiyuanvision-lang/WireDag` (or import this repository URL in ChatGPT Admin Console). |
 | **Any MCP client** | Command `npx -y wiredag-mcp@latest mcp` (stdio). Also listed in the official MCP Registry as `io.github.zhiyuanvision-lang/wiredag`. |
 | **Browser** | `npx -y wiredag-mcp@latest serve` opens the canvas for the current folder. |
 
@@ -53,6 +55,8 @@ Then ask your agent to "open the WireDag canvas" or "build a WireDag experiment 
 - VS Code / Cursor 编辑器画布：在 VS Code 插件市场或 Open VSX 安装 **WireDag**（`wiredag.wiredag-vscode`），打开任意 `*.wiredag.yaml` 即显示画布。
 - DeepSeek Harness：安装插件 `dsh-wiredag`，右侧栏的 WireDag 按钮打开画布。
 - Antigravity：从 Releases 下载 `wiredag-antigravity-<版本>.zip`，解压后运行 `node install.mjs`。
+- ChatGPT 网页/桌面端：从 Releases 下载 `wiredag-chatgpt-plugin.zip`，在 `chatgpt.com/plugins` 点击「添加 → 上传插件压缩包」一键安装。
+- Codex CLI / 企业市场：运行 `codex plugin marketplace add zhiyuanvision-lang/WireDag`。
 - 其他 MCP 客户端：命令 `npx -y wiredag-mcp@latest mcp`（stdio）；官方 MCP Registry 名称 `io.github.zhiyuanvision-lang/wiredag`。
 - 浏览器：`npx -y wiredag-mcp@latest serve` 为当前目录打开画布。
 
