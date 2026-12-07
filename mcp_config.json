@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "wiredag": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "wiredag-mcp@0.2.0",
+        "mcp"
+      ]
+    }
+  }
+}
