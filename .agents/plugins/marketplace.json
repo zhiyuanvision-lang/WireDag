@@ -8,8 +8,8 @@
     {
       "source": "./",
       "name": "wiredag",
-      "version": "0.2.0",
-      "description": "Wire polyglot modules into layered experiment DAGs with smart caching, visual status tracking, and AI agent bug & data-leakage auditing."
+      "version": "0.2.1",
+      "description": "Visual modular workflow & polyglot DAG for coding agents: skip fragile glue scripts and full reruns. Wire SQL, Python, C++, Rust, Go & Shell modules with 0.0s Arrow caching, 1s A/B replay, and contract/leakage checks—100% locally."
     }
   ]
 }

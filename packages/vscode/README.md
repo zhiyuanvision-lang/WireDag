@@ -1,54 +1,54 @@
-# 可视化模块试验流 · WireDag (Visual Workflow & Experiment DAG · WireDag)
+# 可视化模块编排与工作流 · WireDag (Visual Modular Workflow & DAG · WireDag)
 
 **[English Guide ↓](#english-guide) · [🌐 官方网站](https://zhiyuanv.com/wiredag.html) · [📦 GitHub Releases](https://github.com/zhiyuanvision-lang/WireDag/releases)**
 
-**WireDag** 把 SQL、Python、C++、Rust、Go、TypeScript、Shell 写的模块连成一张可分层折叠的试验图（`*.wiredag.yaml`），在编辑器里直接打开彩色画布：每个节点的运行状态一目了然，修好失败节点后只重跑受影响的下游，并由 AI 智能体体检整条流水线的数据穿越与跨语言问题。
+![可视化模块编排与工作流 · WireDag](https://www.zhiyuanv.com/gifs/demo-wiredag-zh.gif)
 
-## ✨ 能做什么
+**WireDag** 面向智能体编程与多语言模块化工程，将 SQL（`SQLite`）、Python（`uv`）、C++（`CMake`）、Rust（`Cargo`）、Go、TypeScript、Shell 模块连成可分层折叠的可视化工作流（`*.wiredag.yaml`）：告别脆弱胶水脚本与报错后全量重跑，基于 **Apache Arrow** 列式缓存秒级增量续跑、1 秒单模块 A/B 回放，并自动校验跨语言契约、整数溢出与数据穿越，**100% 纯本机运行**。
 
-- **画布即编辑器**：打开任意 `*.wiredag.yaml` 就是 WireDag 画布；需要看 YAML 时用「重新打开方式 → 文本编辑器」。
-- **多语言混连**：不同语言的模块写在同一张图里，用 Apache Arrow 文件交换数据表。
-- **增量重跑**：代码、参数、输入都没变的节点直接复用缓存；重跑后输出与上次相同时，下游保持缓存不再重算（早期截断）。
-- **流水线体检**：确定性地查出 `uint64 → int64` 溢出、切分前做全局归一化的特征穿越、没按实体列分组切分、把距离当相似度用的极性接反；修改建议以虚线预览（Ghost Diff）出现在画布上，一键采纳。
-- **交给智能体**：画布上的修复、封装任务一键发到编辑器的对话窗口（打不开对话窗口时复制到剪贴板）。
-- **纯本机**：源码、试验文件、缓存数据和日志都留在你的电脑上。
+## ✨ 核心功能
 
-## 🚀 快速使用
+- **画布即编辑器**：打开任意 `*.wiredag.yaml` 即呈现分层彩色 DAG 画布；需要编辑原始文本时可随时选择「重新打开编辑器方式 → 文本编辑器」。
+- **7 大语言 Apache Arrow 混连**：多语言模块在同一张图里通过强类型 Apache Arrow 列式数据表零拷贝交换（支持 64 位整数无损传输），点击任意端口即可直接预览 50 行样本表与列分布。
+- **`0.0s` 增量缓存与早期截断**：源码、参数、上游输入未变的节点直接 `0.0s CACHED` 秒跳过；重跑输出与上次一致时自动触发早期截断（Early Cutoff），透明展示每次重跑触发原因。
+- **1 秒单节点跨语言 A/B 回放**：将 Python 慢模块 Fork 为 Rust / C++ 后，直接挂载上游只读缓存单步回放，1 秒内核对行数、空值变化与 `maxAbsDiff`。
+- **4 层特征穿越与契约体检**：运行前与运行期确定性拦截 `PRE_SPLIT_GLOBAL_FIT_LEAKAGE`（切分前全局归一化穿越）、训练验证实体重叠、时序穿越、`POLARITY_CONFLICT`（极性接反）与 `uint64 → int64` 跨语言溢出；修复建议以虚线补丁（Ghost Diff）在画布上一键预览采纳或派发给 AI 智能体。
+- **纯本机零外联**：源码、试验图、缓存数据表与运行日志全部保留在本地工作区。
 
-1. 在工作区里打开一个 `*.wiredag.yaml`，画布自动出现。
-2. 还没有试验文件时，按 `Cmd+Shift+P` / `Ctrl+Shift+P` 执行 **`WireDag: 打开画布`**：画布显示起步图，第一次编辑或运行时在工作区根目录写出 `experiment.wiredag.yaml`。
+## 🚀 快速上手
 
-运行 Python 模块需要 `python3`（或 `uv`），原生模块需要对应的编译器；数据桥需要 PATH 上有 Node.js 22.13 或更新版本。
+1. 在工作区直接打开任意 `*.wiredag.yaml`，可视化画布自动加载。
+2. 尚无试验文件时，按 `Cmd+Shift+P` / `Ctrl+Shift+P` 执行 **`WireDag: 打开画布`**（`WireDag: Open Canvas`）：画布展示起步图，首次编辑或运行时在工作区生成 `experiment.wiredag.yaml`。
+
+需要 PATH 上安装 **Node.js 22.13 或更新版本**；Python 模块需要 `python3`（或 `uv`），原生模块需要对应编译器。
 
 ## 🎁 免费试用与买断说明
 
-- **免登录免费试用 7 天**，包含全部功能。
-- 之后需要一次性购买 **WireDag Pro**：¥59.9（微信支付）/ $29.9（银行卡），无按月续费，同一账号在 VS Code、Cursor、Claude Code、Antigravity、DeepSeek Harness 多端通用。在画布里登录或购买，也可以在[官网](https://zhiyuanv.com/billing/purchase/wiredag-pro)购买。
-- 扩展商店把 WireDag 标为「免费」，因为安装和试用免费；试用结束后的付费在 WireDag 画布里完成。详见 [LICENSE.md](LICENSE.md)。
+- **免登录免费试用 7 天**，开放全部功能。
+- 试用期满后一次性购买 **WireDag Pro**：¥59.9（微信支付）/ $29.9（银行卡），无按月订阅续费，同一账号在 VS Code、Cursor、Claude Code、Codex、Antigravity、DeepSeek Harness 多端多设备通用。可在画布内直接登录或购买，也可访问[官网购买入口](https://zhiyuanv.com/billing/purchase/wiredag-pro)。
+- 扩展商店标为「免费（free）」是因为安装与 7 天完整试用免费；试用到期后的买断激活在 WireDag 画布内完成。详见 [LICENSE.md](LICENSE.md)。
 
 ---
 
 <a id="english-guide"></a>
 
-## English Guide — Visual Workflow & Experiment DAG · WireDag
+## English Guide — Visual Modular Workflow & DAG · WireDag
 
-**WireDag** wires modules written in SQL, Python, C++, Rust, Go, TypeScript and Shell into one layered experiment graph (`*.wiredag.yaml`) and shows it as a live canvas right in your editor: see each node's state in color, re-run only what a fix affects, and let your AI agent audit the whole pipeline for data leakage and cross-language bugs.
+![Visual Modular Workflow & DAG · WireDag](https://www.zhiyuanv.com/gifs/demo-wiredag-en.gif)
 
-### Features
-- **The canvas is the editor**: open any `*.wiredag.yaml` to get the WireDag canvas. Use "Reopen Editor With… → Text Editor" when you want the YAML.
-- **Many languages, one DAG**: modules exchange tables as Apache Arrow files.
-- **Incremental runs**: a content-addressed cache skips every node whose code, parameters and inputs did not change; when a re-run node produces the same output as before, its downstream stays cached (early cutoff).
-- **Pipeline audit**: deterministic checks for `uint64 → int64` overflow, normalization fitted before the train/eval split, splits that ignore an entity column, and distance scores fed where similarity is expected. Fixes appear as dashed "Ghost Diff" suggestions you accept in one click.
-- **Hand off to your agent**: send a fix or packaging task from the canvas to the editor's chat (or to the clipboard when no chat is available).
-- **Local only**: your code, experiment files, cached data and logs stay on your machine.
+**WireDag** wires modules written in SQL (`SQLite`), Python (`uv`), C++ (`CMake`), Rust (`Cargo`), Go, TypeScript, and Shell into one visual modular workflow & layered DAG (`*.wiredag.yaml`) rendered as a live interactive canvas inside your editor — skipping unchanged upstream modules in `0.0s`, replaying single-node A/B forks in `1s`, and catching cross-language integer overflow, schema drift, or data leakage **100% locally**.
+
+### Key Capabilities
+- **The canvas is the editor**: open any `*.wiredag.yaml` to launch the WireDag canvas (use "Reopen Editor With… → Text Editor" whenever you want raw YAML).
+- **7 polyglot runtimes via Apache Arrow**: exchange typed columnar tables with lossless 64-bit `BigInt` precision and tap any port to preview 50 cached rows & distributions inline.
+- **`0.0s` incremental runs & Early Cutoff**: content-addressed caching skips unchanged nodes instantly and halts downstream cascades when outputs match prior digests.
+- **1-second single-node A/B replay**: fork a Python hotspot into Rust or C++ and verify `maxAbsDiff`, null delta, and speedup against cached upstream Arrow inputs in 1s.
+- **4-layer pipeline audit**: deterministic checks for `PRE_SPLIT_GLOBAL_FIT_LEAKAGE`, entity split overlap, temporal join leaks, score polarity conflicts, and `uint64 → int64` overflow — previewed as 1-click **Ghost Diff** patches or handed off to your AI coding agent.
+- **100% local**: your code, experiment graphs, cached datasets, and logs never leave your machine.
 
 ### Quick Start
-1. Open a `*.wiredag.yaml` file in your workspace; the canvas opens.
-2. No experiment yet? Run **`WireDag: Open Canvas`** from the Command Palette. The canvas shows a starter graph and writes `experiment.wiredag.yaml` at the workspace root on the first edit or run.
-
-Python modules need `python3` (or `uv`); native modules need the matching compiler; the data bridge needs Node.js 22.13 or newer on your PATH.
+1. Open any `*.wiredag.yaml` file in your workspace, or run **`WireDag: Open Canvas`** from the Command Palette to create a starter experiment graph.
+2. Requires **Node.js 22.13 or newer** on your `PATH` (`python3` or `uv` for Python modules; matching compiler for native C++/Rust/Go modules).
 
 ### Trial & Pricing
-**7-day free trial**, no sign-in needed. After that, **WireDag Pro** is a one-time purchase: ¥59.9 (WeChat Pay) or $29.9 (card), on all your devices and supported editors and AI clients with the same account. Buy or sign in from the WireDag canvas, or at [zhiyuanv.com](https://zhiyuanv.com/billing/purchase/wiredag-pro).
-
-The VS Code Marketplace lists WireDag as free because installing and trying it is free; the purchase after the trial happens in the WireDag canvas. See [LICENSE.md](LICENSE.md).
+**7-day free trial**, no sign-in needed. After that, **WireDag Pro** is a one-time purchase: ¥59.9 (WeChat Pay) or $29.9 (card), valid across all your devices and supported editors/agents with the same account. The Marketplace lists WireDag as free because installation and the 7-day trial are free; Pro activation happens inside the WireDag canvas or at [zhiyuanv.com](https://zhiyuanv.com/billing/purchase/wiredag-pro). See [LICENSE.md](LICENSE.md).

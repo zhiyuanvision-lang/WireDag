@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="16" x2="484" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="32%" stop-color="#2563EB"/>
+      <stop offset="68%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#090D1A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="256" cy="248" r="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30"/>
+      <stop offset="62%" stop-color="#3B82F6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#090D1A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="hdrCyan" x1="74" y1="96" x2="218" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="hdrAmber" x1="74" y1="292" x2="218" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="cardEmerald" x1="292" y1="178" x2="440" y2="334" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="wireTop" x1="218" y1="164" x2="292" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+    <linearGradient id="wireBot" x1="218" y1="352" x2="292" y2="268" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+    <filter id="shadow" x="-18%" y="-18%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#020617" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded macOS / IDE Squircle Canvas -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <circle cx="256" cy="248" r="210" fill="url(#glow)"/>
+  <rect x="18" y="18" width="476" height="476" rx="106" fill="none" stroke="rgba(255, 255, 255, 0.24)" stroke-width="4"/>
+
+  <!-- Subtle Visual Canvas Blueprint Dot Matrix -->
+  <g fill="#93C5FD" fill-opacity="0.22">
+    <circle cx="96" cy="64" r="3.5"/><circle cx="176" cy="64" r="3.5"/><circle cx="256" cy="64" r="3.5"/><circle cx="336" cy="64" r="3.5"/><circle cx="416" cy="64" r="3.5"/>
+    <circle cx="256" cy="144" r="3.5"/><circle cx="336" cy="144" r="3.5"/><circle cx="416" cy="144" r="3.5"/>
+    <circle cx="96" cy="256" r="3.5"/><circle cx="176" cy="256" r="3.5"/>
+    <circle cx="256" cy="368" r="3.5"/><circle cx="336" cy="368" r="3.5"/><circle cx="416" cy="368" r="3.5"/>
+    <circle cx="96" cy="448" r="3.5"/><circle cx="176" cy="448" r="3.5"/><circle cx="256" cy="448" r="3.5"/><circle cx="336" cy="448" r="3.5"/><circle cx="416" cy="448" r="3.5"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <!-- Orthogonal Rounded-Elbow Modular Bus Wires (0% Git-branch look, 100% Node Canvas look) -->
+    <path d="M 214 162 H 242 Q 256 162 256 176 V 228 Q 256 242 270 242 H 296"
+          fill="none" stroke="url(#wireTop)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 214 350 H 242 Q 256 350 256 336 V 284 Q 256 270 270 270 H 296"
+          fill="none" stroke="url(#wireBot)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Top-Left Module Card (Module A: Cyan Header + Code/Port Slots) -->
+    <path d="M 98 96 H 194 A 24 24 0 0 1 218 120 V 196 A 24 24 0 0 1 194 220 H 98 A 24 24 0 0 1 74 196 V 120 A 24 24 0 0 1 98 96 Z"
+          fill="url(#cardWhite)"/>
+    <path d="M 98 96 H 194 A 24 24 0 0 1 218 120 V 136 H 74 V 120 A 24 24 0 0 1 98 96 Z"
+          fill="url(#hdrCyan)"/>
+    <path d="M 98 158 H 174" stroke="#1E3A8A" stroke-width="13" stroke-linecap="round"/>
+    <path d="M 98 186 H 148" stroke="#64748B" stroke-width="13" stroke-linecap="round"/>
+    <!-- Right Port Plug -->
+    <path d="M 210 150 H 224 A 6 6 0 0 1 230 156 V 168 A 6 6 0 0 1 224 174 H 210 Z" fill="#38BDF8"/>
+
+    <!-- Bottom-Left Module Card (Module B: Amber Header + Code/Port Slots) -->
+    <path d="M 98 292 H 194 A 24 24 0 0 1 218 316 V 392 A 24 24 0 0 1 194 416 H 98 A 24 24 0 0 1 74 392 V 316 A 24 24 0 0 1 98 292 Z"
+          fill="url(#cardWhite)"/>
+    <path d="M 98 292 H 194 A 24 24 0 0 1 218 316 V 332 H 74 V 316 A 24 24 0 0 1 98 292 Z"
+          fill="url(#hdrAmber)"/>
+    <path d="M 98 354 H 178" stroke="#7C2D12" stroke-width="13" stroke-linecap="round"/>
+    <path d="M 98 382 H 152" stroke="#64748B" stroke-width="13" stroke-linecap="round"/>
+    <!-- Right Port Plug -->
+    <path d="M 210 338 H 224 A 6 6 0 0 1 230 344 V 356 A 6 6 0 0 1 224 362 H 210 Z" fill="#FBBF24"/>
+
+    <!-- Right Orchestrated Output Module Card (Emerald Header + Lightning/Verified Stage) -->
+    <path d="M 318 178 H 416 A 26 26 0 0 1 442 204 V 308 A 26 26 0 0 1 416 334 H 318 A 26 26 0 0 1 292 308 V 204 A 26 26 0 0 1 318 178 Z"
+          fill="url(#cardEmerald)" stroke="#FFFFFF" stroke-width="10"/>
+    <!-- Left Dual Input Sockets -->
+    <path d="M 280 230 H 294 V 254 H 280 A 6 6 0 0 1 274 248 V 236 A 6 6 0 0 1 280 230 Z" fill="#FFFFFF"/>
+    <path d="M 280 258 H 294 V 282 H 280 A 6 6 0 0 1 274 276 V 264 A 6 6 0 0 1 280 258 Z" fill="#FFFFFF"/>
+    <!-- Top Module Header Strip Inside Emerald Card -->
+    <path d="M 318 206 H 374" stroke="#A7F3D0" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round"/>
+    <!-- Bold Play-Bolt / Verified Execution Emblem -->
+    <path d="M 336 248 L 360 272 L 404 226"
+          fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 326 300 H 408" stroke="#FEF08A" stroke-width="11" stroke-linecap="round"/>
+  </g>
+</svg>

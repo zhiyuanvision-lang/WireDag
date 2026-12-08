@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "wiredag-mcp@0.2.0",
+        "wiredag-mcp@0.2.1",
         "mcp"
       ]
     }

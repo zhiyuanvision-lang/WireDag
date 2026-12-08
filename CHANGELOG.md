@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- New store title and description: "Visual Modular Workflow & DAG · WireDag", with search keywords and GitHub topics to match.
+- New icon, demo GIFs and social preview.
+
 ## 0.2.0
 
 Trustworthy incremental runs.
