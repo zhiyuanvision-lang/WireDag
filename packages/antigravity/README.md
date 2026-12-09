@@ -17,7 +17,7 @@ It copies the plugin to `~/.gemini/config/plugins/wiredag` (or `$ANTIGRAVITY_CON
 ## Use
 
 - Ask the agent to build, run or check an experiment; it uses the WireDag tools and adds a `WireDag` pill to its reply that opens that experiment on the canvas.
-- Or click `+` at the top of the auxiliary pane and choose **WireDag**: it shows the experiment of the first workspace folder.
+- Or click **WireDag** under **Plugins** in the left sidebar, or click `+` at the top of the auxiliary pane and choose **WireDag**: it shows the experiment of the first workspace folder.
 
 The pane signs in to an account that already has Pro; buying is done from the link in the sign-in email.
 

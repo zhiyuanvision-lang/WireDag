@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wiredag",
   "displayName": "Visual Modular Workflow & DAG · WireDag",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Visual modular workflow & polyglot DAG for coding agents: skip fragile glue scripts and full reruns. Wire SQL, Python, C++, Rust, Go & Shell modules with 0.0s Arrow caching, 1s A/B replay, and contract/leakage checks—100% locally.",
   "author": {
     "name": "Zhiyuan Vision",

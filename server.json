@@ -3,7 +3,7 @@
   "name": "io.github.zhiyuanvision-lang/wiredag",
   "title": "Visual Modular Workflow & DAG · WireDag",
   "description": "Visual modular workflow & polyglot DAG with 0.0s Arrow caching, 1s A/B replay & contract auditing.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "websiteUrl": "https://zhiyuanv.com/wiredag.html",
   "icons": [
     {
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "wiredag-mcp",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "transport": {
         "type": "stdio"
       },

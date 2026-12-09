@@ -2,7 +2,7 @@
 
 **Wire polyglot modules into layered visual workflow DAGs — right inside the DeepSeek Harness sidebar.**
 
-Click the **`WireDag`** button on the document preview toolbar to open the WireDag canvas for your session's working directory:
+Pick the **WireDag** card on the right sidebar's guide page (or click **`WireDag`** on the document preview toolbar) to open the WireDag canvas for your session's working directory:
 
 - **7 polyglot runtimes, one DAG**: SQL (`SQLite`), Python (`uv`), C++ (`CMake`), Rust (`Cargo`), Go, TypeScript, and Shell modules in the same `*.wiredag.yaml`, exchanging typed tables over Apache Arrow IPC.
 - **`0.0s` incremental runs & Early Cutoff**: content-addressed caching skips every node whose code, parameters, and inputs did not change, with live node status colors and 1-second single-node A/B replay.
@@ -16,7 +16,7 @@ Click the **`WireDag`** button on the document preview toolbar to open the WireD
 dsh plugin --profile web add dsh-wiredag
 ```
 
-1. Preview any file of your project in DeepSeek Harness and click **`WireDag`** in the top-right preview toolbar to open the canvas in the right sidebar.
+1. Open a new tab in the right sidebar and pick the **WireDag** card on its guide page — or, while previewing any file of your project, click **`WireDag`** in the top-right preview toolbar — to open the canvas in the right sidebar.
 2. Requires **Node.js 22.13 or newer** for the Harness host process. Python modules need `python3` (or `uv`); native modules need the matching compiler.
 3. Includes a **7-day free trial** (no sign-in required). After that, WireDag Pro is a one-time purchase you can complete from the canvas.
 4. Website: https://zhiyuanv.com/wiredag.html

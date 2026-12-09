@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+- Read-only tools no longer initialise the workspace.
+- Store listings now share one source (`listing.json`): the title "Visual Modular Workflow & DAG · WireDag", core capabilities, and the same search keywords on every host.
+- Entry points are easier to find in DeepSeek Harness, Antigravity and Cursor.
+
 ## 0.2.1
 
 - New store title and description: "Visual Modular Workflow & DAG · WireDag", with search keywords and GitHub topics to match.
