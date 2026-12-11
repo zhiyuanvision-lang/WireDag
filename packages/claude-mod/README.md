@@ -1,4 +1,4 @@
-# Visual Modular Workflow & DAG · WireDag (Full Local Claude Code Mod)
+# Visual Data Pipeline & DAG Workflow · WireDag (Full Local Claude Code Mod)
 
 Full local Claude Code bundle containing the `wiredag` skill and the local `stdio` MCP server (`wiredag_inspect_dag`, `wiredag_replay_diff`, `wiredag_diagnose`, `wiredag_run`, `wiredag_run_status`, `wiredag_open`, etc.).
 

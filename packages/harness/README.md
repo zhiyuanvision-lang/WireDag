@@ -1,4 +1,4 @@
-# Visual Modular Workflow & DAG · WireDag (for DeepSeek Harness)
+# Visual Data Pipeline & DAG Workflow · WireDag (for DeepSeek Harness)
 
 **Wire polyglot modules into layered visual workflow DAGs — right inside the DeepSeek Harness sidebar.**
 

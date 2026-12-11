@@ -1,8 +1,8 @@
-# 可视化模块编排与工作流 · WireDag (Visual Modular Workflow & DAG · WireDag)
+# 可视化工作流与数据管道增量重跑 · WireDag (Visual Data Pipeline & DAG Workflow · WireDag)
 
 **[English Guide ↓](#english-guide) · [🌐 官方网站](https://zhiyuanv.com/wiredag.html) · [📦 GitHub Releases](https://github.com/zhiyuanvision-lang/WireDag/releases)**
 
-![可视化模块编排与工作流 · WireDag](https://www.zhiyuanv.com/gifs/demo-wiredag-zh.gif)
+![可视化工作流与数据管道增量重跑 · WireDag](https://www.zhiyuanv.com/gifs/demo-wiredag-zh.gif)
 
 **WireDag** 面向智能体编程与多语言模块化工程，将 SQL（`SQLite`）、Python（`uv`）、C++（`CMake`）、Rust（`Cargo`）、Go、TypeScript、Shell 模块连成可分层折叠的可视化工作流（`*.wiredag.yaml`）：告别脆弱胶水脚本与报错后全量重跑，基于 **Apache Arrow** 列式缓存秒级增量续跑、1 秒单模块 A/B 回放，并自动校验跨语言契约、整数溢出与数据穿越，**100% 纯本机运行**。
 
@@ -32,11 +32,11 @@
 
 <a id="english-guide"></a>
 
-## English Guide — Visual Modular Workflow & DAG · WireDag
+## English Guide — Visual Data Pipeline & DAG Workflow · WireDag
 
-![Visual Modular Workflow & DAG · WireDag](https://www.zhiyuanv.com/gifs/demo-wiredag-en.gif)
+![Visual Data Pipeline & DAG Workflow · WireDag](https://www.zhiyuanv.com/gifs/demo-wiredag-en.gif)
 
-**WireDag** wires modules written in SQL (`SQLite`), Python (`uv`), C++ (`CMake`), Rust (`Cargo`), Go, TypeScript, and Shell into one visual modular workflow & layered DAG (`*.wiredag.yaml`) rendered as a live interactive canvas inside your editor — skipping unchanged upstream modules in `0.0s`, replaying single-node A/B forks in `1s`, and catching cross-language integer overflow, schema drift, or data leakage **100% locally**.
+**WireDag** wires modules written in SQL (`SQLite`), Python (`uv`), C++ (`CMake`), Rust (`Cargo`), Go, TypeScript, and Shell into one visual data pipeline & layered DAG workflow (`*.wiredag.yaml`) rendered as a live interactive canvas inside your editor — skipping unchanged upstream modules in `0.0s`, replaying single-node A/B forks in `1s`, and catching cross-language integer overflow, schema drift, or data leakage **100% locally**.
 
 ### Key Capabilities
 - **The canvas is the editor**: open any `*.wiredag.yaml` to launch the WireDag canvas (use "Reopen Editor With… → Text Editor" whenever you want raw YAML).

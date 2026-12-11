@@ -1,8 +1,8 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/zhiyuanvision-lang/WireDag/main/packages/vscode/images/icon.png" width="84" height="84" alt="WireDag Logo" />
-  <h1>Visual Modular Workflow &amp; DAG · WireDag</h1>
-  <p><strong>可视化模块编排与工作流——告别脆弱胶水脚本与报错后全量重跑，把多语言模块连成分层增量缓存工作流</strong></p>
-  <p><em>Visual modular workflow &amp; polyglot DAG for coding agents: wire SQL, Python, C++, Rust, Go &amp; Shell modules with 0.0s Apache Arrow caching, 1s A/B node replay, and built-in contract/leakage auditing — 100% locally</em></p>
+  <h1>Visual Data Pipeline &amp; DAG Workflow · WireDag</h1>
+  <p><strong>可视化工作流与数据管道增量重跑——告别脆弱胶水脚本与报错后全量重跑，把多语言脚本连成分层增量缓存的数据流水线</strong></p>
+  <p><em>Visual data pipeline &amp; DAG workflow for coding agents: wire SQL, Python, C++, Rust, Go &amp; Shell modules with 0.0s Apache Arrow caching, 1s A/B node replay, and built-in contract/leakage auditing — 100% locally</em></p>
 
   <p>
     <a href="https://www.zhiyuanv.com/wiredag.html"><img src="https://img.shields.io/badge/🌐_官方网站与指南-WireDag-2563eb?style=for-the-badge" alt="Official Website" /></a>
@@ -16,7 +16,7 @@
   </p>
 
   <p>
-    <img src="https://www.zhiyuanv.com/gifs/demo-wiredag-zh.gif" width="880" alt="可视化模块编排与工作流 · WireDag — 多语言模块画布、0.0s 增量缓存、跨语言契约体检与 1 秒单模块 A/B 回放演示" />
+    <img src="https://www.zhiyuanv.com/gifs/demo-wiredag-zh.gif" width="880" alt="可视化工作流与数据管道增量重跑 · WireDag — 多语言模块画布、0.0s 增量缓存、跨语言契约体检与 1 秒单模块 A/B 回放演示" />
   </p>
 </div>
 
@@ -80,10 +80,10 @@ npx -y wiredag-mcp@latest explain --exp experiment.wiredag.yaml
 
 <a id="english"></a>
 
-## English Guide — Visual Modular Workflow &amp; DAG · WireDag
+## English Guide — Visual Data Pipeline &amp; DAG Workflow · WireDag
 
 <p align="center">
-  <img src="https://www.zhiyuanv.com/gifs/demo-wiredag-en.gif" width="880" alt="Visual Modular Workflow & DAG · WireDag — Layered polyglot module DAG, 0.0s Arrow CAS caching, contract/leakage audit & 1s single-node A/B replay" />
+  <img src="https://www.zhiyuanv.com/gifs/demo-wiredag-en.gif" width="880" alt="Visual Data Pipeline & DAG Workflow · WireDag — Layered polyglot module DAG, 0.0s Arrow CAS caching, contract/leakage audit & 1s single-node A/B replay" />
 </p>
 
 When building multi-step workflows, polyglot toolchains, data pipelines, or analytical jobs with AI coding agents, fragile glue scripts force slow full reruns on every downstream bug — while silent cross-module defects like **`uint64 → int64` integer overflow, column schema drift, score polarity inversions, and pre-split data leakage** corrupt results without throwing a single exception.

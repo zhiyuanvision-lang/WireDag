@@ -8,8 +8,8 @@
     {
       "source": "./",
       "name": "wiredag",
-      "version": "0.2.2",
-      "description": "Visual modular workflow & polyglot DAG for coding agents: skip fragile glue scripts and full reruns. Wire SQL, Python, C++, Rust, Go & Shell modules with 0.0s Arrow caching, 1s A/B replay, and contract/leakage checks—100% locally."
+      "version": "0.2.3",
+      "description": "Visual data pipeline & DAG workflow: wire SQL, Python, C++, Rust, Go and Shell scripts into one pipeline, rerun only affected steps via Apache Arrow cache, compare A/B variants, catch data leakage. Local; VS Code, Cursor, Claude Code."
     }
   ]
 }

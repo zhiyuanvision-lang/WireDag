@@ -1,4 +1,4 @@
-# Visual Modular Workflow & DAG · WireDag
+# Visual Data Pipeline & DAG Workflow · WireDag
 
 WireDag helps software engineers, data builders, and AI coding agents design, audit, and incrementally structure polyglot modular workflow DAGs (`*.wiredag.yaml`) across SQL, Python, C++, Rust, Go, TypeScript, and Shell — with Apache Arrow column contracts, content-addressed caching methodology, and deterministic cross-language overflow & contract checks.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 (2026-12-11)
+
+- New store title "Visual Data Pipeline & DAG Workflow · WireDag", with a description and search keywords picked by what people type in each store.
+- Refreshed demo GIFs and social preview.
+
 ## 0.2.2
 
 - Read-only tools no longer initialise the workspace.
